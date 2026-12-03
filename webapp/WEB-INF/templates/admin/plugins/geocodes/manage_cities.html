@@ -12,7 +12,7 @@
 		<@tabs> 
 			<@tabsList2 tab="city" />
 			<@tabContent>
-				<#assign page >ManageCities</#assign>
+				<#assign page = 'ManageCities' />
 				<#include "search_geocodes.html"/>
 				<#if city_list?has_content>
 				<@paginationAdmin paginator=paginator combo=1 class='gap-3 mt-3' />
@@ -36,12 +36,12 @@
 								<@p class='mb-0'>#i18n{geocodes.manage_cities.columnDeprecated} : <#if city.deprecated>#i18n{geocodes.manage_cities.columnDeprecated.true}<#else>#i18n{geocodes.manage_cities.columnDeprecated.false}</#if></@p>
 							</@manageFeatureItemColumn>
 							<@manageFeatureItemColumn align='end'>
-								<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=modifyCity&amp;id=${city.id}' title='#i18n{geocodes.modify_city.title}' buttonIcon='edit' hideTitle=['all'] />
-								<@button type='button' buttonIcon='history' title='#i18n{geocodes.manage_cities.columnStatus}' hideTitle=['all'] params='data-bs-toggle="modal" data-bs-target="#changes-${city.id}"' />
+								<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=modifyCity&id=${city.id}' title='#i18n{geocodes.modify_city.title}' buttonIcon='edit' hideTitle=['all'] />
+								<@button type='button' buttonIcon='history' title='#i18n{geocodes.manage_cities.columnStatus}' hideTitle=['all'] style='modal' buttonTargetId='#changes-${city.id}' />
 								<#if (city.pendingChanges > 0)><span class="badge bg-warning">${city.pendingChanges}</span></#if>
 								<@modal id="changes-${city.id}" size="xl">
 								<@modalHeader modalTitle="${city.value}" />
-								<@modalBody params='class="p-0"'>
+								<div class="modal-body p-0">
 
 									<@table headBody=true>
 										<@tr>
@@ -200,16 +200,16 @@
 												</@td>
 												<@td>
 													<#if city.cityChanges.status == "PENDING" >
-														<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmApplyCityChanges&amp;codeChanges=${city.cityChanges.code}&amp;dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
-														<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmDenyChanges&amp;codeChanges=${city.cityChanges.code}&amp;dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
+														<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmApplyCityChanges&codeChanges=${city.cityChanges.code}&dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
+														<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmDenyChanges&codeChanges=${city.cityChanges.code}&dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
 													</#if>
 												</@td>
 											</@tr>
 										</#if>
 									</@table>
-								</@modalBody>
+								</div>
 								</@modal>
-								<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmRemoveCity&amp;id=${city.id}' title='#i18n{portal.util.labelDelete}' buttonIcon='trash' hideTitle=['all'] color='danger' />
+								<@aButton href='jsp/admin/plugins/geocodes/ManageCities.jsp?view=confirmRemoveCity&id=${city.id}' title='#i18n{portal.util.labelDelete}' buttonIcon='trash' hideTitle=['all'] color='danger' />
 							</@manageFeatureItemColumn>
 						</@manageFeatureItem>
 					</#list>

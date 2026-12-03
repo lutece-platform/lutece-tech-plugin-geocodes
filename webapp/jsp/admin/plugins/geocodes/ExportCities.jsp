@@ -1,2 +1,2 @@
 <%@ page errorPage="../../ErrorPage.jsp" trimDirectiveWhitespaces="true" %>
-${ cityJspBean.getExportCities( pageContext.request, pageContext.response ) }
+<% out.clear( ); out = pageContext.pushBody( ); %>${ cityJspBean.getExportCities( pageContext.request, pageContext.response ) }

@@ -8,7 +8,7 @@
         <@tabs>
             <@tabsList2 tab="changes" />
             <@tabContent>
-                <#assign page >ManageChanges</#assign>
+                <#assign page = 'ManageChanges' />
                 <#include "search_geocodes.html"/>
                 <#if city_group_list?has_content>
                 <@paginationAdmin paginator=paginator combo=1 class='gap-3 mt-3' />
@@ -26,11 +26,11 @@
                                 </#list>
                             </@manageFeatureItemColumn>
                             <@manageFeatureItemColumn align='end'>
-                                <@button type='button' buttonIcon='history' title='#i18n{geocodes.manage_cities.columnStatus}' hideTitle=['all'] params='data-bs-toggle="modal" data-bs-target="#changes-${city_group.code!}"' />
+                                <@button type='button' buttonIcon='history' title='#i18n{geocodes.manage_cities.columnStatus}' hideTitle=['all'] style='modal' buttonTargetId='#changes-${city_group.code!}' />
                                 <#if (city_group.pendingChanges > 0)><span class="badge bg-warning">${city_group.pendingChanges}</span></#if>
                                 <@modal id="changes-${city_group.code!}" size="xl">
                                 <@modalHeader modalTitle="${changesTitle}" />
-                                <@modalBody params='class="p-0"'>
+                                <div class="modal-body p-0">
                                     <#list city_group.cityList as city >
                                         <@table headBody=true>
                                             <@tr>
@@ -178,8 +178,8 @@
                                                     </@td>
                                                     <@td>
                                                         <#if city.cityChanges.status == "PENDING" >
-                                                            <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmApplyCityChanges&amp;codeChanges=${city.cityChanges.code}&amp;dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
-                                                            <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmDenyChanges&amp;codeChanges=${city.cityChanges.code}&amp;dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
+                                                            <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmApplyCityChanges&codeChanges=${city.cityChanges.code}&dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
+                                                            <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmDenyChanges&codeChanges=${city.cityChanges.code}&dateChanges=${city.cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
                                                         </#if>
                                                     </@td>
                                                 </@tr>
@@ -251,14 +251,14 @@
                                                 </@td>
                                                 <@td>
                                                     <#if cityChanges.status == "PENDING" >
-                                                        <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmApplyNewCity&amp;codeChanges=${cityChanges.code}&amp;dateChanges=${cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
-                                                        <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmDenyNewCity&amp;codeChanges=${cityChanges.code}&amp;dateChanges=${cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
+                                                        <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmApplyNewCity&codeChanges=${cityChanges.code}&dateChanges=${cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.apply}' buttonIcon='check' hideTitle=['all'] />
+                                                        <@aButton href='jsp/admin/plugins/geocodes/ManageChanges.jsp?view=confirmDenyNewCity&codeChanges=${cityChanges.code}&dateChanges=${cityChanges.dateValidityStart}' title='#i18n{geocodes.manage_cities.refuse}' buttonIcon='x' hideTitle=['all'] />
                                                     </#if>
                                                 </@td>
                                             </@tr>
                                         </#list>
                                     </@table>
-                                </@modalBody>
+                                </div>
                                 </@modal>
                             </@manageFeatureItemColumn>
                         </@manageFeatureItem>
